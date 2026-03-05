@@ -1,7 +1,7 @@
 import React from 'react'
-import { Wallet, Upload, ClipboardList } from 'lucide-react'
+import { Wallet, Upload, ClipboardList, BarChart2 } from 'lucide-react'
 
-type TabId = 'expenses' | 'upload' | 'visits'
+type TabId = 'expenses' | 'upload' | 'visits' | 'analytics'
 
 type Props = {
   activeTab: TabId
@@ -14,13 +14,20 @@ type TabConfig = {
   icon: React.ElementType
 }
 
+type BottomTabBarProps = Props & {
+  showAnalytics?: boolean
+}
+
 const TABS: TabConfig[] = [
   { id: 'expenses', label: 'Expenses', icon: Wallet },
   { id: 'upload', label: 'Upload Bill', icon: Upload },
   { id: 'visits', label: 'Vet Visits', icon: ClipboardList },
 ]
 
-export default function BottomTabBar({ activeTab, onTabChange }: Props) {
+const ANALYTICS_TAB: TabConfig = { id: 'analytics', label: 'Analytics', icon: BarChart2 }
+
+export default function BottomTabBar({ activeTab, onTabChange, showAnalytics }: BottomTabBarProps) {
+  const tabs = showAnalytics ? [...TABS, ANALYTICS_TAB] : TABS
   return (
     <nav
       className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-t border-slate-200/80 dark:border-slate-700/80 shadow-[0_-2px_12px_rgba(0,0,0,0.06)]"
@@ -29,7 +36,7 @@ export default function BottomTabBar({ activeTab, onTabChange }: Props) {
       }}
     >
       <div className="flex items-center justify-around h-[68px] max-w-lg mx-auto px-2">
-        {TABS.map((tab) => {
+        {tabs.map((tab) => {
           const isActive = activeTab === tab.id
           const Icon = tab.icon
           return (

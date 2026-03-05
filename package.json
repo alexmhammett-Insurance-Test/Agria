@@ -25,7 +25,8 @@
     "test:e2e": "playwright test test/e2e/claim-submission-full.spec.ts",
     "test:e2e:local": "TEST_ENV=local playwright test test/e2e/claim-submission-full.spec.ts",
     "test:e2e:ui": "playwright test test/e2e/claim-submission-full.spec.ts --ui",
-    "test:e2e:setup": "node test/e2e/setup-test-environment.cjs"
+    "test:e2e:setup": "node test/e2e/setup-test-environment.cjs",
+    "generate:data": "node scripts/generate-full-dataset.js"
   },
   "dependencies": {
     "@aws-sdk/client-sns": "^3.927.0",

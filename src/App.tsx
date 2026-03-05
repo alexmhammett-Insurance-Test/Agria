@@ -25,6 +25,7 @@ import DoseSuccess from './components/DoseSuccess'
 import ClaimSubmissionModal from './components/ClaimSubmissionModal'
 import { SignatureCapture } from './components/SignatureCapture'
 import AdminDashboard from './components/AdminDashboard'
+import AnalyticsDashboard from './components/analytics/AnalyticsDashboard'
 import MedicationAdminDashboard from './components/MedicationAdminDashboard'
 import ForgotPassword from './components/ForgotPassword'
 import ResetPassword from './components/ResetPassword'
@@ -131,6 +132,11 @@ export default function App() {
   // Reset password page
   if (path === '/reset-password') {
     return <ResetPassword />
+  }
+
+  // Analytics dashboard (standalone route)
+  if (path === '/analytics') {
+    return <AnalyticsDashboard onBack={() => { window.location.href = '/' }} />
   }
 
   if (doseMatch) {
@@ -4677,7 +4683,11 @@ function MainApp() {
 
       {/* Bottom Tab Navigation */}
       {authView === 'app' && showTabNav && !isAnyModalOpen && !currentPetPageId && (
-        <BottomTabBar activeTab={activeTab} onTabChange={(tab) => {
+        <BottomTabBar activeTab={activeTab} showAnalytics={authView === 'app'} onTabChange={(tab) => {
+          if (tab === 'analytics') {
+            window.location.href = '/analytics'
+            return
+          }
           setActiveTab(tab)
           setActiveView('app') // Reset view to app when switching tabs
           window.scrollTo({ top: 0, behavior: 'smooth' })
